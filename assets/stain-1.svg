@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <defs>
+    <filter id="d4" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="4" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+  </defs>
+  <g filter="url(#d4)" opacity="0.42">
+    <circle cx="160" cy="160" r="108" fill="none" stroke="#5a3c19" stroke-width="9"/>
+    <circle cx="160" cy="160" r="108" fill="#6b4a22" opacity="0.07"/>
+  </g>
+</svg>

@@ -1,0 +1,359 @@
+/* ============================================================
+   Dated Antiques — a reading-room theme for SillyTavern
+   parchment pages · sepia ink · bookmark tabs · matte, no blur
+   ============================================================ */
+
+/* ---------- 1. Tipografías ---------- */
+@font-face{font-family:'EB Garamond';src:url('assets/fonts/EBGaramond.woff2') format('woff2');
+  font-weight:400 800;font-style:normal;font-display:swap;}
+@font-face{font-family:'EB Garamond';src:url('assets/fonts/EBGaramond-italic.woff2') format('woff2');
+  font-weight:400 800;font-style:italic;font-display:swap;}
+@font-face{font-family:'IM Fell English';src:url('assets/fonts/IMFellEnglish.woff2') format('woff2');
+  font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'IM Fell English';src:url('assets/fonts/IMFellEnglish-italic.woff2') format('woff2');
+  font-weight:400;font-style:italic;font-display:swap;}
+@font-face{font-family:'IM Fell English SC';src:url('assets/fonts/IMFellEnglishSC.woff2') format('woff2');
+  font-weight:400;font-style:normal;font-display:swap;}
+
+/* ---------- 2. Paleta + overrides de las vars de ST ----------
+   Se declaran en <body> (no en :root) para ganarle al estilo inline
+   que el selector de color de SillyTavern escribe en <html>. */
+body{
+  --da-desk:#1c150e;
+  --da-desk-2:#241b12;
+  --da-page:#e7dcc3;
+  --da-page-2:#ddd0b2;
+  --da-page-3:#d2c19d;
+  --da-edge:#c2ae86;
+  --da-edge-dark:#8f7c55;
+  --da-ink:#5c4710;         /* tinta dorada oscura — texto de chat (bot y user iguales) */
+  --da-ink-soft:#5f4a10;    /* cursivas / narración */
+  --da-ink-faint:#8a7550;   /* filetes y bordes */
+  --da-quote:#4f3d0d;       /* diálogo entre comillas */
+  --da-meta:#6b5312;        /* timestamps y metadatos */
+  --da-accent:#7c3f18;      /* siena quemada */
+  --da-accent-2:#3f5233;    /* verde botella */
+  --da-shadow:rgba(28,18,8,.40);
+
+  --SmartThemeBodyColor:var(--da-ink);
+  --SmartThemeEmColor:var(--da-ink-soft);
+  --SmartThemeQuoteColor:var(--da-accent);
+  --SmartThemeUnderlineColor:var(--da-accent-2);
+  --SmartThemeBlurTintColor:#ddd0b2;
+  --SmartThemeChatTintColor:#e7dcc3;
+  --SmartThemeUserMesBlurTintColor:rgba(80,58,28,.08);
+  --SmartThemeBotMesBlurTintColor:rgba(80,58,28,.02);
+  --SmartThemeBorderColor:rgba(80,58,28,.34);
+  --SmartThemeShadowColor:rgba(28,18,8,.35);
+  --SmartThemeBlurStrength:0px;
+
+  --mainFontFamily:'EB Garamond','Noto Serif',Georgia,'Times New Roman',serif;
+  --mainFontSize:16px;
+  --monoFontFamily:'Noto Sans Mono','Courier New',Consolas,monospace;
+}
+
+/* ---------- 3. Nada de blur ni gloss, en ninguna parte ---------- */
+*,*::before,*::after{
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+
+/* ---------- 4. El escritorio (fondo global) ---------- */
+body{
+  background-color:var(--da-desk) !important;
+  background-image:
+    radial-gradient(130% 90% at 50% -10%, rgba(120,90,48,.30), rgba(0,0,0,0) 62%),
+    linear-gradient(180deg,#2a2013,#160f09) !important;
+  background-position:center !important;
+  background-size:cover !important;
+  color:var(--da-ink);
+  font-family:var(--mainFontFamily);
+}
+body::after{ /* viñeta de cuero */
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  box-shadow:inset 0 0 220px 40px rgba(0,0,0,.62);
+}
+
+/* ---------- 5. El libro (#sheld) ---------- */
+#sheld{
+  background-color:var(--da-page) !important;
+  background-image:url('assets/parchment.svg');
+  background-size:520px 520px;
+  border:1px solid rgba(60,44,22,.55);
+  border-radius:4px;
+  box-shadow:
+    0 30px 70px rgba(0,0,0,.65),
+    inset 0 0 90px rgba(120,90,45,.28),
+    inset 0 0 0 1px rgba(255,246,224,.25);
+  overflow:hidden;
+}
+/* borde rasgado arriba y abajo de la página */
+#sheld::before,#sheld::after{
+  content:"";position:absolute;left:0;right:0;height:26px;pointer-events:none;z-index:40;
+  background-repeat:no-repeat;background-size:100% 100%;
+}
+#sheld::before{top:-1px;height:20px;background-image:url('assets/edge-top.svg');}
+#sheld::after{bottom:-1px;height:18px;background-image:url('assets/edge-bottom.svg');}
+
+/* ---------- 6. La página de lectura (#chat) ---------- */
+#chat{
+  background-color:var(--da-page) !important;
+  background-image:
+    url('assets/stain-2.svg'),
+    url('assets/stain-1.svg'),
+    url('assets/parchment.svg');
+  background-repeat:no-repeat,no-repeat,repeat;
+  background-position:top right,110% 118%,top left;
+  background-size:230px,300px,520px;
+  backdrop-filter:none !important;
+  text-shadow:none !important;
+  color:var(--da-ink);
+  font-family:var(--mainFontFamily);
+  scrollbar-width:thin;
+  scrollbar-color:var(--da-edge-dark) transparent;
+}
+#chat::-webkit-scrollbar{width:10px;}
+#chat::-webkit-scrollbar-track{background:transparent;}
+#chat::-webkit-scrollbar-thumb{
+  background:var(--da-edge);border:3px solid transparent;background-clip:content-box;border-radius:6px;
+}
+
+/* ---------- 7. Mensajes: texto sobre la página, sin burbujas ---------- */
+.mes{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  text-shadow:none !important;
+}
+.mes + .mes .mes_block{ /* filete tenue entre entradas */
+  border-top:1px solid rgba(90,68,36,.18);
+  padding-top:10px;
+}
+.mes_text{
+  font-family:var(--mainFontFamily);
+  font-size:calc(var(--mainFontSize) * 1.06);
+  line-height:1.62;
+  color:var(--da-ink);
+}
+.mes_text em,.mes_text i{color:var(--da-ink-soft) !important;}
+.mes_text strong,.mes_text b{color:var(--da-ink);}
+.mes_text q,.mes_text blockquote{color:var(--da-quote) !important;}
+.mes_text u{text-decoration-color:var(--da-accent-2);}
+.mes_text code,.mes_text pre{
+  background:rgba(95,74,16,.10);border:1px solid rgba(95,74,16,.30);border-radius:3px;
+  color:var(--da-quote) !important;font-family:var(--monoFontFamily);
+}
+.mes_text a{color:var(--da-accent) !important;}
+/* PTMT colorea el diálogo <q> por hablante (azul de persona, naranja de bot).
+   En un tema monocromo eso no va: los diálogos van en la tinta dorada oscura.
+   Se incluyen los selectores exactos del colorizador para ganarle en especificidad
+   en caso de que la función se vuelva a encender. */
+#chat .mes .mes_text q,#chat .mes .mes_reasoning q,#chat .mes .bubble_content q,
+body #chat .mes[xdc-author-uid] .mes_text q,
+body #chat .mes[xdc-author-uid] .mes_reasoning q,
+body.ptmt-auto-contrast #chat .mes[xdc-author-uid] .mes_text q,
+body.ptmt-auto-contrast #chat .mes[xdc-author-uid] .mes_reasoning q{
+  color:var(--da-quote) !important;
+}
+/* timestamps, contadores y metadatos: sin opacidad ni gris que se pierda */
+#chat .timestamp,#chat .mes_timer,#chat .mesIDDisplay,#chat .tokenCounterDisplay,
+#chat .mes_text small,#chat .mes_block small,.mes_reasoning_header,.mes_reasoning_header *{
+  color:var(--da-meta) !important;opacity:1 !important;
+}
+
+/* el nombre / cabecera del mensaje, en tipografía antigua */
+.mes .ch_name .name_text,.mes .name_text{
+  font-family:'IM Fell English SC',var(--mainFontFamily);
+  letter-spacing:.02em;
+}
+
+/* el jugador comparte esquema con el bot: misma tinta dorada */
+.mes[is_user="true"] .mes_text{color:var(--da-ink);}
+.mes[is_user="true"] .mes_block{
+  border-top-color:rgba(90,68,36,.30);
+}
+
+/* retratos: como grabados en sepia, sin marco brillante */
+.mes .avatar img,.avatar img{
+  border-radius:2px !important;
+  border:1px solid rgba(80,58,28,.55) !important;
+  box-shadow:none !important;
+  filter:sepia(.34) contrast(.96) brightness(1.02) saturate(.7);
+}
+.avatar{border-radius:2px !important;}
+
+/* ---------- 8. Botones: lengüetas de libro ---------- */
+.menu_button,.menu_button_icon,.mes_button,.mes_buttons .mes_button,
+#options_button,#send_but,#extensionsMenuButton,.interactable.menu_button{
+  background:var(--da-page-2) !important;
+  background-image:url('assets/tab.svg');
+  background-size:100% 100%;
+  border:1px solid rgba(80,58,28,.45) !important;
+  border-radius:4px !important;
+  color:var(--da-ink) !important;
+  box-shadow:0 2px 0 rgba(120,96,54,.35) !important;
+  transition:none !important;
+}
+.menu_button:hover,.mes_button:hover,.menu_button_icon:hover{
+  background:var(--da-page-3) !important;
+  background-image:url('assets/tab.svg');
+  color:var(--da-accent) !important;
+}
+.mes_buttons{
+  background:rgba(70,52,26,.10) !important;
+  border:1px solid rgba(90,68,36,.28) !important;
+  border-radius:4px !important;
+}
+
+/* ---------- 9. Barra superior = cabecera de capítulo ---------- */
+#top-bar{
+  background:rgba(222,208,180,.96) !important;
+  background-image:url('assets/parchment.svg') !important;
+  background-size:520px 520px !important;
+  backdrop-filter:none !important;
+  border-bottom:1px solid rgba(80,58,28,.40) !important;
+  box-shadow:0 6px 14px -10px rgba(0,0,0,.7) !important;
+}
+#top-bar h1,#top-bar h3,#top-bar h4,#top-bar .chat_name{
+  font-family:'IM Fell English',var(--mainFontFamily) !important;
+  letter-spacing:.01em;
+  color:var(--da-ink) !important;
+}
+#top-bar .fa-solid,#top-bar .fa-regular{
+  color:var(--da-ink-soft);
+}
+
+/* ---------- 10. Riel de navegación = lomo / lengüetas ---------- */
+#top-settings-holder{background:transparent !important;}
+.drawer-icon{
+  color:#d8c7a2 !important;
+  text-shadow:0 1px 1px rgba(0,0,0,.6);
+}
+.drawer-icon.closedIcon{opacity:.62;}
+.drawer-icon.closedIcon:hover{opacity:1;color:#f0e4c6 !important;}
+.drawer{
+  border-radius:0 6px 6px 0;
+}
+
+/* ---------- 11. Paneles y cajones = hojas de pergamino ---------- */
+.drawer-content,#right-nav-panel,#left-nav-panel,
+#character_popup,.popup,.inline-drawer-content,#WorldInfo,
+#user-settings,#rm_api_block,#rm_extensions_block{
+  background-color:var(--da-page-2) !important;
+  background-image:url('assets/parchment.svg') !important;
+  background-size:520px 520px !important;
+  color:var(--da-ink) !important;
+  border:1px solid rgba(70,50,28,.45) !important;
+  border-radius:6px !important;
+  box-shadow:0 18px 44px rgba(0,0,0,.55) !important;
+  backdrop-filter:none !important;
+}
+.drawer-content *,.popup *{text-shadow:none !important;}
+.inline-drawer-header{
+  font-family:'IM Fell English SC',var(--mainFontFamily);
+  border-bottom:1px solid rgba(90,68,36,.30);
+}
+
+/* ---------- 12. Formulario de escritura = pie de página ---------- */
+#send_form{
+  background:rgba(222,208,180,.97) !important;
+  background-image:url('assets/parchment.svg') !important;
+  background-size:520px 520px !important;
+  backdrop-filter:none !important;
+  border:1px solid rgba(80,58,28,.40) !important;
+  border-radius:0 !important;
+  box-shadow:0 -6px 14px -10px rgba(0,0,0,.7) !important;
+}
+#send_textarea{
+  background:transparent !important;
+  border:none !important;
+  color:var(--da-ink) !important;
+  font-family:var(--mainFontFamily) !important;
+  font-size:calc(var(--mainFontSize) * 1.04) !important;
+}
+#send_textarea::placeholder{color:#7d6a4d;font-style:italic;opacity:1;}
+#send_form{padding-bottom:12px;}
+#send_but{
+  color:var(--da-ink) !important;
+  font-size:0 !important;                 /* oculta el avión de papel */
+}
+#send_but::before{
+  content:"";
+  display:inline-block;width:20px;height:20px;
+  background:url('assets/quill.svg') no-repeat center/contain;
+  filter:sepia(.3);
+}
+
+/* ---------- 13. Controles, inputs, selects ---------- */
+input[type="text"],input[type="number"],textarea,select,
+.text_pole,.text_pole.textarea_compact{
+  background:rgba(255,248,230,.55) !important;
+  border:1px solid rgba(80,58,28,.40) !important;
+  border-radius:3px !important;
+  color:var(--da-ink) !important;
+  font-family:var(--mainFontFamily);
+}
+input:focus,textarea:focus,select:focus{outline:1px solid var(--da-accent) !important;}
+input[type="checkbox"]{accent-color:var(--da-accent);}
+input[type="range"]{accent-color:var(--da-accent);}
+hr{border-color:rgba(90,68,36,.30);}
+select option{background:#e7dcc3;color:var(--da-ink);}
+
+/* ---------- 14. Avisos (toastr) y diálogos ---------- */
+#toast-container>div{
+  background:var(--da-page-2) !important;
+  border:1px solid rgba(80,58,28,.5) !important;
+  color:var(--da-ink) !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.55) !important;
+  opacity:1 !important;
+}
+
+/* ---------- 15. Convivencia con ProbablyTooManyTabs ----------
+   PTMT declara sus tokens en :root, así que repintarlos desde body
+   (ancestro más cercano de sus tabs) gana sin pelear especificidad. */
+body{
+  --ST-Tabs-Background:#ddd0b2;
+  --ST-Tabs-Color:#4a3b28;
+  --ST-UI-Background:#ddd0b2;
+  --ptmt-tab-inactive-bg:#ddd0b2;
+  --ptmt-tab-bg-color:#e7dcc3;
+  --ptmt-tab-hover-bg:#d2c19d;
+  --ptmt-tab-default-color:#4a3b28;
+  --ptmt-tab-hover-color:#7c3f18;
+  --ptmt-tab-active-color:#33291d;
+  --ptmt-tab-border-color:rgba(80,58,28,.45);
+}
+.ptmt-tabStrip{
+  background:transparent !important;
+  border-bottom:none !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  gap:2px !important;
+}
+/* PTMT trae `.ptmt-pane-grid.grid-vertical .ptmt-tab{ background:… !important }`
+   (0,3,0), que le gana a `.ptmt-tab` (0,1,0). Hay que pasarle en especificidad. */
+.ptmt-tab,
+body .ptmt-pane-grid .ptmt-tabStrip .ptmt-tab,
+body .ptmt-pane-grid .ptmt-tabStrip .ptmt-tab:hover,
+body .ptmt-pane-grid .ptmt-tabStrip .ptmt-tab.active,
+body .ptmt-pane-grid .ptmt-tabStrip .ptmt-tab.collapsed{
+  background-color:var(--da-page-2) !important;
+  background-image:url('assets/tab.svg') !important;
+  background-size:100% 100% !important;
+  background-repeat:no-repeat !important;
+  border:1px solid rgba(80,58,28,.45) !important;
+  border-radius:6px 6px 3px 3px !important;
+  box-shadow:0 2px 0 rgba(120,96,54,.35) !important;
+  backdrop-filter:none !important;
+  color:var(--da-ink) !important;
+}
+.ptmt-tab .ptmt-tab-label,.ptmt-tab .ptmt-tab-icon,
+body .ptmt-pane-grid .ptmt-tabStrip .ptmt-tab .ptmt-tab-label,
+body .ptmt-pane-grid .ptmt-tabStrip .ptmt-tab .ptmt-tab-icon{color:var(--da-ink) !important;}
+body .ptmt-pane-grid .ptmt-tabStrip .ptmt-tab:hover{background-color:var(--da-page-3) !important;color:var(--da-accent) !important;}
+body[class*="ptmt-Theme-"] *{border-radius:4px;}
+body [class*="ptmt-"]{text-shadow:none !important;}
+
+

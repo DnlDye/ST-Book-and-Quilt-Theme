@@ -1,0 +1,13 @@
+{
+    "display_name": "Book and Quilt",
+    "description": "A classicly themed reading-room skin for SillyTavern: black pages, cocoa dialogue, bookmark-tab buttons, torn-edge book. Monochrome, matte, no blur or gloss.",
+    "loading_order": 100,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "author": "Mia, for Daniel",
+    "version": "2.0.0",
+    "license": "MIT",
+    "homepage": "https://github.com/DnlDye/ST-Book-and-Quilt-Theme",
+    "auto_update": false
+}
