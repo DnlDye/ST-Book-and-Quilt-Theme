@@ -144,8 +144,10 @@ body::after{ /* viñeta */
 .mes_text{
   font-family:var(--mainFontFamily);
   font-size:calc(var(--mainFontSize) * 1.06 * var(--da-mes-scale));
-  line-height:1.66;
-  padding-block:2px;
+  line-height:1.88;          /* aire: Garamond tiene x-height bajo, pide más interlínea */
+  letter-spacing:.004em;
+  padding-inline:6px;
+  max-width:62ch;            /* que la medida no se estire hasta los 90+ caracteres */
   color:var(--da-ink);
 }
 .mes_text em,.mes_text i{color:var(--da-ink-soft) !important;}
@@ -390,8 +392,9 @@ body[class*="ptmt-Theme-"] *{border-radius:4px;}
 body [class*="ptmt-"]{text-shadow:none !important;}
 
 /* ---------- 16. Últimos rincones oscuros ---------- */
-#chat .mes .mes_text p{margin:0 0 .85em;}
+#chat .mes .mes_text p{margin:0 0 1em;}
 #chat .mes .mes_text p:last-child{margin-bottom:0;}
+#chat .mes .mes_block{margin-bottom:6px;}
 .mes_buttons .fa-solid,.mes_buttons .fa-regular{color:var(--da-ink-soft) !important;}
 #left-nav-panel .character_select:hover,#right-nav-panel .character_select:hover{
   background:rgba(54,8,0,.55) !important;
