@@ -401,7 +401,7 @@ body[class*="ptmt-Theme-"] *{border-radius:4px;}
 body [class*="ptmt-"]{text-shadow:none !important;}
 
 /* ---------- 16. Últimos rincones oscuros ---------- */
-#chat .mes .mes_text p{margin:0 0 .9em;}
+#chat .mes .mes_text p{font-size:inherit !important;margin:0 0 .9em !important;}
 #chat .mes .mes_text p:last-child{margin-bottom:0;}
 #chat .mes .mes_block{margin-bottom:6px;}
 .mes_buttons .fa-solid,.mes_buttons .fa-regular{color:var(--da-ink-soft) !important;}
