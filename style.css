@@ -6,8 +6,12 @@
    ============================================================ */
 
 /* ---------- 1. Tipografías ---------- */
-/* Cuerpo: Libre Caslon Text (OFL). Cabeza: IM Fell English (OFL).
-   EB Garamond se queda como reserva por si falta el woff2. */
+/* Cuerpo: Crimson Pro variable (OFL). Cabeza: IM Fell English (OFL).
+   Reservas: Libre Caslon Text y EB Garamond si falta el woff2. */
+@font-face{font-family:'Crimson Pro';src:url('assets/fonts/CrimsonPro.woff2') format('woff2');
+  font-weight:200 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'Crimson Pro';src:url('assets/fonts/CrimsonPro-italic.woff2') format('woff2');
+  font-weight:200 900;font-style:italic;font-display:swap;}
 @font-face{font-family:'Libre Caslon Text';src:url('assets/fonts/LibreCaslonText.woff2') format('woff2');
   font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Libre Caslon Text';src:url('assets/fonts/LibreCaslonText-italic.woff2') format('woff2');
@@ -67,7 +71,7 @@ body{
   --SmartThemeShadowColor:rgba(0,0,0,.55);
   --SmartThemeBlurStrength:0px;
 
-  --mainFontFamily:'Libre Caslon Text','EB Garamond','Noto Serif',Georgia,'Times New Roman',serif;
+  --mainFontFamily:'Crimson Pro','Libre Caslon Text','EB Garamond','Noto Serif',Georgia,'Times New Roman',serif;
   --mainFontSize:16px;      /* UI de ST en su tamaño de siempre */
   --da-mes-size:24px;       /* 1.5x del trade paperback — cuerpo relajado, no escala con la UI */
   --da-mes-leading:34px;
@@ -168,8 +172,8 @@ body::after{ /* viñeta */
   color:var(--da-ink);
 }
 /* la narración de los bots viene entre *asteriscos*, que markdown vuelve <em>.
-   Daniel pidió que no vaya en cursiva: se endereza y se distingue solo por color. */
-.mes_text em,.mes_text i{font-style:normal !important;color:var(--da-ink-soft) !important;}
+   A pedido: sin cursiva, y en NEGRITA como separador de la narración. */
+.mes_text em,.mes_text i{font-style:normal !important;font-weight:700 !important;color:var(--da-ink-soft) !important;}
 .mes_text strong,.mes_text b{color:#f6ecd8;}
 .mes_text q,.mes_text blockquote{color:var(--da-quote) !important;}
 /* diálogo envuelto por index.js (ST nunca usa <q>) */
