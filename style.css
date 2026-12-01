@@ -61,8 +61,8 @@ body{
 
   --mainFontFamily:'EB Garamond','Noto Serif',Georgia,'Times New Roman',serif;
   --mainFontSize:16px;      /* UI de ST en su tamaño de siempre */
-  --da-mes-size:16px;       /* cuerpo del mensaje — formato libro, no escala con la UI */
-  --da-mes-leading:21px;
+  --da-mes-size:24px;       /* 1.5x del trade paperback — cuerpo relajado, no escala con la UI */
+  --da-mes-leading:34px;
   --monoFontFamily:'Noto Sans Mono','Courier New',Consolas,monospace;
 }
 
@@ -152,10 +152,10 @@ body::after{ /* viñeta */
    large-print 19/26.5/58.4. */
 .mes_text{
   font-family:var(--mainFontFamily);
-  font-size:var(--da-mes-size,16px);
-  line-height:var(--da-mes-leading,21px);
+  font-size:var(--da-mes-size,24px);
+  line-height:var(--da-mes-leading,34px);
   letter-spacing:.004em;
-  max-width:25em;            /* ≈66 caracteres por línea (trade paperback) */
+  max-width:30em;            /* tope de ~80 chars; en ventanas normales manda el ancho del panel */
   padding-inline:6px;
   color:var(--da-ink);
 }
