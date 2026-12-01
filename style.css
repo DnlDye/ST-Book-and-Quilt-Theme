@@ -61,8 +61,8 @@ body{
 
   --mainFontFamily:'EB Garamond','Noto Serif',Georgia,'Times New Roman',serif;
   --mainFontSize:16px;      /* UI de ST en su tamaño de siempre */
-  --da-mes-size:14px;       /* cuerpo del mensaje — formato libro, no escala con la UI */
-  --da-mes-leading:18px;
+  --da-mes-size:16px;       /* cuerpo del mensaje — formato libro, no escala con la UI */
+  --da-mes-leading:21px;
   --monoFontFamily:'Noto Sans Mono','Courier New',Consolas,monospace;
 }
 
@@ -152,10 +152,10 @@ body::after{ /* viñeta */
    large-print 19/26.5/58.4. */
 .mes_text{
   font-family:var(--mainFontFamily);
-  font-size:var(--da-mes-size,14px);
-  line-height:var(--da-mes-leading,18px);
+  font-size:var(--da-mes-size,16px);
+  line-height:var(--da-mes-leading,21px);
   letter-spacing:.004em;
-  max-width:24.7em;          /* ≈59 caracteres por línea (mass-market) */
+  max-width:25em;            /* ≈66 caracteres por línea (trade paperback) */
   padding-inline:6px;
   color:var(--da-ink);
 }
@@ -401,7 +401,7 @@ body[class*="ptmt-Theme-"] *{border-radius:4px;}
 body [class*="ptmt-"]{text-shadow:none !important;}
 
 /* ---------- 16. Últimos rincones oscuros ---------- */
-#chat .mes .mes_text p{margin:0 0 .75em;}
+#chat .mes .mes_text p{margin:0 0 .9em;}
 #chat .mes .mes_text p:last-child{margin-bottom:0;}
 #chat .mes .mes_block{margin-bottom:6px;}
 .mes_buttons .fa-solid,.mes_buttons .fa-regular{color:var(--da-ink-soft) !important;}
