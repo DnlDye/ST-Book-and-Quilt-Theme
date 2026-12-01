@@ -167,7 +167,9 @@ body::after{ /* viñeta */
   padding-inline:6px;
   color:var(--da-ink);
 }
-.mes_text em,.mes_text i{color:var(--da-ink-soft) !important;}
+/* la narración de los bots viene entre *asteriscos*, que markdown vuelve <em>.
+   Daniel pidió que no vaya en cursiva: se endereza y se distingue solo por color. */
+.mes_text em,.mes_text i{font-style:normal !important;color:var(--da-ink-soft) !important;}
 .mes_text strong,.mes_text b{color:#f6ecd8;}
 .mes_text q,.mes_text blockquote{color:var(--da-quote) !important;}
 /* diálogo envuelto por index.js (ST nunca usa <q>) */
