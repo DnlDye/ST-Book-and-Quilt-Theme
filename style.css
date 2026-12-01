@@ -164,6 +164,7 @@ body::after{ /* viñeta */
    large-print 19/26.5/58.4. */
 .mes_text{
   font-family:var(--mainFontFamily);
+  font-style:italic;         /* texto sin marcas = narración, va en cursiva */
   font-size:var(--da-mes-size,24px);
   line-height:var(--da-mes-leading,34px);
   letter-spacing:.004em;
@@ -174,10 +175,10 @@ body::after{ /* viñeta */
 /* la narración de los bots viene entre *asteriscos*, que markdown vuelve <em>.
    A pedido: sin cursiva, y en NEGRITA como separador de la narración. */
 .mes_text em,.mes_text i{font-style:normal !important;font-weight:700 !important;color:var(--da-ink-soft) !important;}
-.mes_text strong,.mes_text b{color:#f6ecd8;}
-.mes_text q,.mes_text blockquote{color:var(--da-quote) !important;}
+.mes_text strong,.mes_text b{color:#f6ecd8;font-style:normal !important;}
+.mes_text q,.mes_text blockquote{color:var(--da-quote) !important;font-style:normal !important;}
 /* diálogo envuelto por index.js (ST nunca usa <q>) */
-.mes_text .da-q{color:var(--da-quote) !important;}
+.mes_text .da-q{color:var(--da-quote) !important;font-style:normal !important;}
 .mes_text u{text-decoration-color:var(--da-accent-2);}
 /* mono: sin caja. el recuadro cocoa se fue a pedido — solo tipografía. */
 .mes_text code,.mes_text pre{
@@ -188,7 +189,8 @@ body::after{ /* viñeta */
   padding:0 !important;
   color:#f0cdbe !important;
   font-family:var(--monoFontFamily);
-  font-size:.88em;
+  font-style:normal !important;
+  font-size:.72em;           /* ~17.3px, 18% menos que antes (.88em) */
   letter-spacing:.01em;
 }
 .mes_text a{color:var(--da-accent-lit) !important;}
