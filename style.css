@@ -179,9 +179,17 @@ body::after{ /* viñeta */
 /* diálogo envuelto por index.js (ST nunca usa <q>) */
 .mes_text .da-q{color:var(--da-quote) !important;}
 .mes_text u{text-decoration-color:var(--da-accent-2);}
+/* mono: sin caja. el recuadro cocoa se fue a pedido — solo tipografía. */
 .mes_text code,.mes_text pre{
-  background:rgba(54,8,0,.55);border:1px solid rgba(204,109,92,.30);border-radius:3px;
-  color:#f0cdbe !important;font-family:var(--monoFontFamily);
+  background:transparent !important;
+  border:none !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  color:#f0cdbe !important;
+  font-family:var(--monoFontFamily);
+  font-size:.88em;
+  letter-spacing:.01em;
 }
 .mes_text a{color:var(--da-accent-lit) !important;}
 .mes_text ::selection{background:var(--da-cocoa);color:#fff;}
